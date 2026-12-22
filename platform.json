@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "profile": "web",
+  "capabilities": [
+    "forms",
+    "cards",
+    "async"
+  ],
+  "parameters": {},
+  "exceptions": []
+}
