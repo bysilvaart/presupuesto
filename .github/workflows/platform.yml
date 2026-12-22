@@ -1,0 +1,16 @@
+name: Verificación del producto
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node -e "const p=require('./platform.json');if(p.profile!=='web'||p.schemaVersion!==1)process.exit(1)"
+      - run: npm install --ignore-scripts && npm test -- --run
